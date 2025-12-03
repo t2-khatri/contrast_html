@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generative Triptych – Contrast</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f1f1f1;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    canvas {
+      display: block;
+      margin: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Contrast</h1>
+  <p>Heavy black squares above, light outline circles below - exploring visual opposition.</p>
+
+  <script>
+    // This piece explores contrast through multiple dimensions:
+    // - Top vs bottom (position)
+    // - Squares vs circles (form)
+    // - Black filled vs grey outline (tone/weight)
+    // Inspired by Bauhaus principles of fundamental shapes
+
+    let canvasSize = 600;
+    let cols = 8;
+    let rows = 6;
+    let margin = 60;
+
+    function setup() {
+      createCanvas(canvasSize, canvasSize);
+      noLoop();
+      rectMode(CENTER);
+      drawContrastComposition();
+    }
+
+    function drawContrastComposition() {
+      background(250);
+      let cellWidth = (canvasSize - 2 * margin) / cols;
+      let cellHeight = (canvasSize - 2 * margin) / rows;
+      let splitLine = canvasSize / 2; // Where the contrast happens
+
+      // Drawing the grid that structures both halves
+      for (let col = 0; col < cols; col++) {
+        for (let row = 0; row < rows; row++) {
+          let x = margin + cellWidth * (col + 0.5);
+          let y = margin + cellHeight * (row + 0.5);
+          
+          // The key contrast decision - is this cell above or below the middle?
+          // Using a simple if statement to create dramatic visual difference
+          let isTopHalf = y < splitLine;
+          drawContrastCell(x, y, cellWidth, isTopHalf);
+        }
+      }
+
+      // Adding the dividing line to emphasize the split
+      stroke(0);
+      strokeWeight(2);
+      line(margin, splitLine, canvasSize - margin, splitLine);
+    }
+
+    function drawContrastCell(x, y, size, isTop) {
+      if (isTop) {
+        // TOP HALF: Heavy, solid, geometric
+        // Using noStroke() and fill(0) for maximum density
+        noStroke();
+        fill(0); // Pure black for strong contrast
+        let squareSize = size * 0.7;
+        rect(x, y, squareSize, squareSize);
+      } else {
+        // BOTTOM HALF: Light, open, circular
+        // Using noFill() and stroke() for delicate appearance
+        noFill();
+        stroke(100); // Medium grey instead of black
+        strokeWeight(1.5);
+        let circleSize = size * 0.6;
+        // Slight vertical offset adds to the feeling of separation
+        ellipse(x, y + 5, circleSize, circleSize);
+      }
+    }
+  </script>
+</body>
+</html>
